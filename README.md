@@ -16,3 +16,4 @@ Notes in the code and in patterns.md are mostly in Chinese.
 | 1 | Array / String | 9 / 9 |
 | 2 | Two Pointers | 4 / 4 |
 | 3 | Sliding Window | 4 / 4 |
+| 4 | Prefix Sum | 1 / 2 |

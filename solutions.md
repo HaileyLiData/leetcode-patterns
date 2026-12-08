@@ -470,3 +470,28 @@ class Solution:
             best = max(best, right - left)
         return best
 ```
+
+## 4. Prefix Sum 前缀和
+
+### 1732. Find the Highest Altitude 找到最高海拔 (Easy)
+
+[题目链接](https://leetcode.com/problems/find-the-highest-altitude/)
+
+- 题目：骑车从海拔 0 出发，gain[i] = 第 i 段路的海拔变化（可正可负），求途中到达的最高海拔
+- 思路：前缀和 = 从头一路加到这里
+  - altitude 记当前海拔，每走一段加上这段的 gain
+  - best 记见过的最高海拔
+  - 注意：起点 0 也可能是最高的（例 2：gain 全是负数 → 最高就是 0）
+- 为什么叫前缀和：每个点的海拔 = gain[0] + gain[1] + … + gain[i-1]，就是 gain 的前缀和
+- 时间 O(n)，空间 O(1)
+
+```python
+class Solution:
+    def largestAltitude(self, gain: List[int]) -> int:
+        altitude = 0
+        best = 0
+        for g in gain:
+            altitude = altitude + g
+            best = max(best, altitude)
+        return best
+```

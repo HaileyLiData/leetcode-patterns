@@ -254,7 +254,7 @@ for i in range(n):
 
 ### 每题变在哪
 - **238 Product of Array Except Self**（乘法版，左右两趟）：模板原样用。原答案是**省空间版**：不另开 right_products，把右边乘积直接乘进 answer（题目 Follow up：O(1) 额外空间），先学分开版，熟了再看
-- **1732 Find the Highest Altitude**（加法版，只要左边一趟）：（学到时填）
+- **1732 Find the Highest Altitude**（加法版，只要左边一趟，Easy）：从 0 出发，gain[i] 是每段的变化，一路加过去就是每个点的海拔；best 记最高的。注意起点 0 也是候选答案（gain 全负时最高就是 0）
 - **724 Find Pivot Index**（加法版，左边的和 = 右边的和）：结构和 238 很像（学到时填）
 
 ### 我的思考过程
