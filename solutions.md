@@ -495,3 +495,29 @@ class Solution:
             best = max(best, altitude)
         return best
 ```
+
+### 724. Find Pivot Index 寻找数组的中心下标 (Easy)
+
+[题目链接](https://leetcode.com/problems/find-pivot-index/)
+
+- 题目：找一个位置（pivot index），使得它左边所有数的和 = 右边所有数的和；pivot 自己不算在任何一边。返回最左边的，没有返回 -1
+- 思路：
+  - 先算总和 total
+  - 从左往右走，left_sum 记左边的和
+  - 右边的和 = total - left_sum - nums[i]（总和 - 左边 - 自己）
+  - 相等就返回 i；否则把 nums[i] 加进左边，继续下一格
+- 易错：先比较，再把 nums[i] 加进左边（顺序不能换，否则会把 pivot 自己算进左边）
+- 时间 O(n)，空间 O(1)
+
+```python
+class Solution:
+    def pivotIndex(self, nums: List[int]) -> int:
+        total = sum(nums)
+        left_sum = 0
+        for i in range(len(nums)):
+            right_sum = total - left_sum - nums[i]
+            if left_sum == right_sum:
+                return i
+            left_sum += nums[i]
+        return -1
+```
