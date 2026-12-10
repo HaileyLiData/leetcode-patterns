@@ -521,3 +521,24 @@ class Solution:
             left_sum += nums[i]
         return -1
 ```
+
+## 5. Hash Map / Set 哈希表/集合
+
+### 2215. Find the Difference of Two Arrays 找出两数组的不同 (Easy)
+
+[题目链接](https://leetcode.com/problems/find-the-difference-of-two-arrays/)
+
+- 题目：返回两个列表，分别是 nums1 独有的数 和 nums2 独有的数（去重）
+- 思路：用 set
+  - set() 自动去重
+  - 集合减法 s1 - s2 = 在 s1 里但不在 s2 里
+  - list() 把集合转回列表
+- 如果没有独有的数，返回空列表 []
+- 时间 O(n + m)，空间 O(n + m)
+
+```python
+class Solution:
+    def findDifference(self, nums1: List[int], nums2: List[int]) -> List[List[int]]:
+        s1, s2 = set(nums1), set(nums2)
+        return [list(s1 - s2), list(s2 - s1)]
+```
