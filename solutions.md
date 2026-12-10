@@ -542,3 +542,24 @@ class Solution:
         s1, s2 = set(nums1), set(nums2)
         return [list(s1 - s2), list(s2 - s1)]
 ```
+
+### 1207. Unique Number of Occurrences 独一无二的出现次数 (Easy)
+
+[题目链接](https://leetcode.com/problems/unique-number-of-occurrences/)
+
+- 题目：每个数字的出现次数是否都不一样
+- 思路：
+  - Counter(arr) 数每个数出现几次
+  - count.values() 拿出所有次数
+  - 放进 set 去重后数量不变 → 没有重复
+- 时间 O(n)，空间 O(n)
+
+```python
+from collections import Counter
+
+class Solution:
+    def uniqueOccurrences(self, arr: List[int]) -> bool:
+        count = Counter(arr)
+        times = count.values()
+        return len(times) == len(set(times))
+```
