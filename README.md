@@ -17,4 +17,4 @@ Notes in the code and in patterns.md are mostly in Chinese.
 | 2 | Two Pointers | 4 / 4 |
 | 3 | Sliding Window | 4 / 4 |
 | 4 | Prefix Sum | 2 / 2 |
-| 5 | Hash Map / Set | 2 / 4 |
+| 5 | Hash Map / Set | 3 / 4 |

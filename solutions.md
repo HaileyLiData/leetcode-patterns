@@ -563,3 +563,27 @@ class Solution:
         times = count.values()
         return len(times) == len(set(times))
 ```
+
+### 1657. Determine if Two Strings Are Close 确定两个字符串是否接近 (Medium)
+
+[题目链接](https://leetcode.com/problems/determine-if-two-strings-are-close/)
+
+- 题目：两个字符串能否通过以下两种操作互相变换：
+  - 操作 1：交换任意两个字符的位置
+  - 操作 2：把所有的某个字母换成另一个字母（互换）
+- 思路：
+  - 操作 1 可以任意排列 → 只要字母种类和次数的"组合"相同就行
+  - 操作 2 可以互换次数 → 次数可以重新分配，但总的次数组合不变
+  - 条件：① 字母种类相同 ② 次数排序后相同
+- 时间 O(n)，空间 O(1)（字母最多 26 种）
+
+```python
+from collections import Counter
+
+class Solution:
+    def closeStrings(self, word1: str, word2: str) -> bool:
+        c1, c2 = Counter(word1), Counter(word2)
+        same_letters = set(c1) == set(c2)
+        same_counts = sorted(c1.values()) == sorted(c2.values())
+        return same_letters and same_counts
+```
