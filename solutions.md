@@ -587,3 +587,29 @@ class Solution:
         same_counts = sorted(c1.values()) == sorted(c2.values())
         return same_letters and same_counts
 ```
+
+### 2352. Equal Row and Column Pairs 相等行列对 (Medium)
+
+[题目链接](https://leetcode.com/problems/equal-row-and-column-pairs/)
+
+- 题目：给一个 n × n 矩阵，返回有多少对 (行, 列) 完全相同
+- 思路：
+  - 把每一行转成 tuple（list 不能当字典键），用 Counter 数每种行出现几次
+  - zip(*grid) 转置矩阵，拿出每一列
+  - 对每一列，查它在行的计数里出现几次，加起来就是答案
+- 时间 O(n²)，空间 O(n²)
+
+```python
+from collections import Counter
+
+class Solution:
+    def equalPairs(self, grid: List[List[int]]) -> int:
+        rows = Counter()
+        for row in grid:
+            tup = tuple(row)
+            rows[tup] += 1
+        count = 0
+        for col in zip(*grid):
+            count += rows[col]
+        return count
+```
