@@ -613,3 +613,28 @@ class Solution:
             count += rows[col]
         return count
 ```
+
+## 6. Stack 栈
+
+### 2390. Removing Stars From a String 从字符串中移除星号 (Medium)
+
+[题目链接](https://leetcode.com/problems/removing-stars-from-a-string/)
+
+- 题目：每个 `*` 删掉自己和左边最近的一个字母，返回处理后的字符串
+- 思路：
+  - "删掉左边最近的" = 删掉栈顶，所以用栈
+  - 遇到字母就压栈（append），遇到 `*` 就弹栈（pop）
+  - 最后栈里剩下的拼成字符串
+- 时间 O(n)，空间 O(n)
+
+```python
+class Solution:
+    def removeStars(self, s: str) -> str:
+        stack = []
+        for ch in s:
+            if ch == "*":
+                stack.pop()
+            else:
+                stack.append(ch)
+        return "".join(stack)
+```
