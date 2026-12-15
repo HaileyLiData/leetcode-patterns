@@ -638,3 +638,33 @@ class Solution:
                 stack.append(ch)
         return "".join(stack)
 ```
+
+### 735. Asteroid Collision 小行星碰撞 (Medium)
+
+[题目链接](https://leetcode.com/problems/asteroid-collision/)
+
+- 题目：小行星碰撞，绝对值是大小，正负是方向（正=右，负=左），小的爆炸，一样大都爆炸
+- 思路：
+  - 只有"栈顶向右、新来的向左"才会撞
+  - 四个条件：`alive and a < 0 and stack and stack[-1] > 0`
+  - 比大小用绝对值：`stack[-1]` vs `-a`
+- 时间 O(n)，空间 O(n)
+
+```python
+class Solution:
+    def asteroidCollision(self, asteroids: List[int]) -> List[int]:
+        stack = []
+        for a in asteroids:
+            alive = True
+            while alive and a < 0 and stack and stack[-1] > 0:
+                if stack[-1] < -a:
+                    stack.pop()
+                elif stack[-1] == -a:
+                    stack.pop()
+                    alive = False
+                else:
+                    alive = False
+            if alive:
+                stack.append(a)
+        return stack
+```
