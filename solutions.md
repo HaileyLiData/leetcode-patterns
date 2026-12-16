@@ -668,3 +668,34 @@ class Solution:
                 stack.append(a)
         return stack
 ```
+
+### 394. Decode String 字符串解码 (Medium)
+
+[题目链接](https://leetcode.com/problems/decode-string/)
+
+- 题目：`k[encoded_string]` 表示括号里的内容重复 k 次，可嵌套
+- 思路：
+  - 遇到 `[`：把当前 (cur, num) 存进栈，清空重新开始
+  - 遇到 `]`：从栈取回 (prev, k)，cur = prev + cur * k
+  - 数字可能是多位：`num = num * 10 + int(ch)`
+- 时间 O(输出长度)，空间 O(输出长度)
+
+```python
+class Solution:
+    def decodeString(self, s: str) -> str:
+        stack = []
+        cur = ""
+        num = 0
+        for ch in s:
+            if ch.isdigit():
+                num = num * 10 + int(ch)
+            elif ch == "[":
+                stack.append((cur, num))
+                cur, num = "", 0
+            elif ch == "]":
+                prev, k = stack.pop()
+                cur = prev + cur * k
+            else:
+                cur += ch
+        return cur
+```
