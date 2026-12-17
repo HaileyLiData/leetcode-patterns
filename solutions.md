@@ -699,3 +699,31 @@ class Solution:
                 cur += ch
         return cur
 ```
+
+## 7. Queue 队列
+
+### 933. Number of Recent Calls 最近的请求次数 (Easy)
+
+[题目链接](https://leetcode.com/problems/number-of-recent-calls/)
+
+- 题目：设计 RecentCounter 类，ping(t) 记录时间 t 的请求，返回最近 3000 毫秒内的请求数
+- 思路：
+  - 请求按时间顺序来，旧的先过期 → 先进先出，用队列
+  - 每次 ping：把 t 放到队尾，从队头弹出所有 < t - 3000 的旧请求
+  - 队列长度就是答案
+- 为什么用 deque 不用 list：popleft() 是 O(1)，list.pop(0) 是 O(n)
+- 时间 O(1) 均摊，空间 O(3000)
+
+```python
+from collections import deque
+
+class RecentCounter:
+    def __init__(self):
+        self.q = deque()
+
+    def ping(self, t: int) -> int:
+        self.q.append(t)
+        while self.q[0] < t - 3000:
+            self.q.popleft()
+        return len(self.q)
+```

@@ -19,3 +19,4 @@ Notes in the code and in patterns.md are mostly in Chinese.
 | 4 | Prefix Sum | 2 / 2 |
 | 5 | Hash Map / Set | 4 / 4 |
 | 6 | Stack | 3 / 3 |
+| 7 | Queue | 1 / 2 |
