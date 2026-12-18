@@ -727,3 +727,9 @@ class RecentCounter:
             self.q.popleft()
         return len(self.q)
 ```
+
+### 649. Dota2 Senate (Medium)
+
+[题目链接](https://leetcode.com/problems/dota2-senate/)
+
+*待完成*
