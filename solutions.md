@@ -732,4 +732,34 @@ class RecentCounter:
 
 [题目链接](https://leetcode.com/problems/dota2-senate/)
 
-*待完成*
+- 题目：两党（R 和 D）轮流行动，轮到的人可以禁掉对方一人，被禁的人出局，最后剩哪队哪队赢
+- 思路：
+  - 用两个队列存两党的位置，位置小的先行动
+  - 每次各取队头比大小，小的先动禁掉对方
+  - 赢的人 +n 放回队尾（表示下一轮）
+  - 哪个队列先空，对方赢
+- 时间 O(n)，空间 O(n)
+
+```python
+from collections import deque
+
+class Solution:
+    def predictPartyVictory(self, senate: str) -> str:
+        n = len(senate)
+        radiant, dire = deque(), deque()
+        for i, c in enumerate(senate):
+            if c == "R":
+                radiant.append(i)
+            else:
+                dire.append(i)
+        while radiant and dire:
+            r, d = radiant.popleft(), dire.popleft()
+            if r < d:
+                radiant.append(r + n)
+            else:
+                dire.append(d + n)
+        if radiant:
+            return "Radiant"
+        else:
+            return "Dire"
+```
