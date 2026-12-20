@@ -763,3 +763,32 @@ class Solution:
         else:
             return "Dire"
 ```
+
+## 8. Linked List 链表
+
+### 2095. Delete the Middle Node of a Linked List 删除链表的中间节点 (Medium)
+
+[题目链接](https://leetcode.com/problems/delete-the-middle-node-of-a-linked-list/)
+
+- 题目：给你链表头节点，删除中间节点（下标 ⌊n/2⌋），返回修改后的头节点
+- 思路：
+  - 快慢指针：fast 每次走 2 步，slow 每次走 1 步
+  - 要删中间，必须停在中间的前一个（链表不能回头）
+  - 让 fast 提前 2 步开始（head.next.next），slow 就会少走 1 步，停在前一个
+  - 删除：slow.next = slow.next.next
+  - 返回 head = 返回整个链表
+- 时间 O(n)，空间 O(1)
+
+```python
+class Solution:
+    def deleteMiddle(self, head: Optional[ListNode]) -> Optional[ListNode]:
+        if not head.next:
+            return None
+        slow = head
+        fast = head.next.next
+        while fast and fast.next:
+            slow = slow.next
+            fast = fast.next.next
+        slow.next = slow.next.next
+        return head
+```

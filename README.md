@@ -20,3 +20,4 @@ Notes in the code and in patterns.md are mostly in Chinese.
 | 5 | Hash Map / Set | 4 / 4 |
 | 6 | Stack | 3 / 3 |
 | 7 | Queue | 2 / 2 |
+| 8 | Linked List | 1 / 4 |
