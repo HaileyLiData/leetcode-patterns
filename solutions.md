@@ -798,9 +798,26 @@ class Solution:
 [题目链接](https://leetcode.com/problems/odd-even-linked-list/)
 
 - 题目：把链表所有奇数位置的节点放前面，偶数位置的放后面，保持相对顺序，O(1) 空间
-- 思路：TODO
+- 思路：
+  - 用两条链：odd 串奇数位置，even 串偶数位置
+  - even_head 记住偶数链的开头，最后接上
+  - 循环里交替改箭头：odd.next 跳过偶数，even.next 跳过奇数
+  - 最后 odd.next = even_head 把两条链接起来
 - 时间 O(n)，空间 O(1)
 
 ```python
-# TODO
+class Solution:
+    def oddEvenList(self, head: Optional[ListNode]) -> Optional[ListNode]:
+        if not head:
+            return None
+        odd = head
+        even_head = head.next
+        even = head.next
+        while even and even.next:
+            odd.next = even.next
+            odd = odd.next
+            even.next = odd.next
+            even = even.next
+        odd.next = even_head
+        return head
 ```
