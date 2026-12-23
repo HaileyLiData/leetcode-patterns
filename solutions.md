@@ -821,3 +821,27 @@ class Solution:
         odd.next = even_head
         return head
 ```
+
+### 206. Reverse Linked List 反转链表 (Easy)
+
+[题目链接](https://leetcode.com/problems/reverse-linked-list/)
+
+- 题目：给你单链表的头节点，把链表反转，返回新的头节点
+- 思路：
+  - 三个变量：left（已反转部分的头）、cur（当前节点）、temp（存下一个）
+  - 每轮把当前箭头掉头：cur.next = left
+  - 然后 left 和 cur 都往前走
+  - 手画一遍最清楚
+- 时间 O(n)，空间 O(1)
+
+```python
+class Solution:
+    def reverseList(self, head: Optional[ListNode]) -> Optional[ListNode]:
+        left, cur = None, head
+        while cur:
+            temp = cur.next
+            cur.next = left
+            left = cur
+            cur = temp
+        return left
+```
