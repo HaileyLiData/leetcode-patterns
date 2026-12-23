@@ -845,3 +845,15 @@ class Solution:
             cur = temp
         return left
 ```
+
+### 2130. Maximum Twin Sum of a Linked List 链表最大孪生和 (Medium)
+
+[题目链接](https://leetcode.com/problems/maximum-twin-sum-of-a-linked-list/)
+
+- 题目：链表长度 n 为偶数，第 i 个和第 n-1-i 个是孪生节点，返回最大的孪生和
+- 思路：TODO
+- 时间 O(n)，空间 O(n)
+
+```python
+# TODO
+```
